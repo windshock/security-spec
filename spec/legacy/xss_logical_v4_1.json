@@ -1,0 +1,43 @@
+{
+  "spec_version": "4.1",
+  "name": "XSS Logic Engine Spec",
+  "global_constraints": [
+    "CSP is secondary_defense",
+    "Variable names != Proof of safety",
+    "Hidden implementations == NOT_ENOUGH_EVIDENCE"
+  ],
+  "context_matrix": {
+    "html_body": {
+      "safe_sinks": ["th:text", "textContent", "[[...]]"],
+      "dangerous_sinks": ["th:utext", "innerHTML", "[(${...})]", "document.write"],
+      "required_defense": "html_escape"
+    },
+    "html_attribute": {
+      "safe_sinks": ["setAttribute"],
+      "dangerous_sinks": ["on*", "style", "src", "href"],
+      "required_defense": "attribute_escape_and_quotes"
+    },
+    "javascript_context": {
+      "safe_sinks": ["data_attributes"],
+      "dangerous_sinks": ["<script>", "inline_handlers", "eval", "setTimeout"],
+      "required_defense": "js_string_escape_OR_avoidance"
+    },
+    "url_redirect": {
+      "safe_sinks": ["allowlist_path_redirect"],
+      "dangerous_sinks": ["redirect_concat", "window.location"],
+      "required_defense": "scheme_host_allowlist_check"
+    },
+    "html_fragment": {
+      "safe_sinks": ["sanitized_rendering"],
+      "dangerous_sinks": ["raw_html_injection"],
+      "required_defense": "verified_sanitizer_with_policy"
+    }
+  },
+  "verdict_engine": {
+    "IF": "source == untrusted AND sink IN dangerous_sinks AND defense == NONE",
+    "THEN": "CONFIRMED_VULNERABLE",
+    "ELSE_IF": "sink IN safe_sinks OR (sink IN dangerous_sinks AND defense == VALIDATED)",
+    "THEN_SAFE": "FALSIFIED_SAFE",
+    "ELSE": "NOT_ENOUGH_EVIDENCE"
+  }
+}

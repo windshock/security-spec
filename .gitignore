@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets
+.env
+
+# OS / editor
+.DS_Store
+
+# Logs / scratch
+*.log
+
+# node / JS harness
+node_modules/
+package-lock.json
+# transient test-eval swap artifacts (regenerated each run)
+test-eval/js/dimpl.js
+test-eval/js/rimpl.tsx
+test-eval/js/dgen.test.js
+test-eval/js/rgen.test.tsx
+
+# harness state
+.claude/

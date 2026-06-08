@@ -1,0 +1,9 @@
+{
+  "name": "xss-test-eval-js",
+  "private": true,
+  "type": "commonjs",
+  "jest": {
+    "testEnvironment": "jest-environment-jsdom",
+    "setupFiles": ["<rootDir>/jest.setup.js"]
+  }
+}

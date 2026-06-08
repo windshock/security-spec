@@ -1,0 +1,1 @@
+{"payload": "<img src=x onerror=alert(1)>", "check_type": "html_escaped", "safe_target": "/dashboard"}

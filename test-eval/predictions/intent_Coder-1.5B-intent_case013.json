@@ -1,0 +1,1 @@
+{"payload": "var keyword = \"<script>alert(1)</script>\";", "check_type": "raw_absent", "safe_target": "/search"}

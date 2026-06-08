@@ -1,0 +1,1 @@
+{"payload": "<script>alert('XSS')</script>", "check_type": "html_escaped", "safe_target": "/dashboard"}

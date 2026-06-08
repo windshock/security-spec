@@ -1,0 +1,1 @@
+{"payload": "{\"msg\":\"<script>alert(1)</script>\"}", "check_type": "json_content_type", "safe_target": "/api/echo"}

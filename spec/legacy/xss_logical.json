@@ -1,0 +1,31 @@
+{
+  "spec_name": "XSS Logic Spec v4",
+  "trust_boundary": {
+    "untrusted_sources": ["query", "body", "header", "cookie", "db", "api_response"]
+  },
+  "decision_logic": [
+    {
+      "context": "html_body",
+      "prohibited_sinks": ["th:utext", "innerHTML", "out.println"],
+      "required_defense": "text_interpolation",
+      "safe_apis": ["th:text", "textContent"]
+    },
+    {
+      "context": "html_fragment",
+      "prohibited_sinks": ["raw_assignment"],
+      "required_defense": "verified_sanitizer",
+      "sanitizer_allowlist": ["DOMPurify", "jsoup"]
+    },
+    {
+      "context": "url_redirect",
+      "prohibited_sinks": ["string_concat"],
+      "required_defense": "allowlist_validation",
+      "validation_rules": ["scheme_check", "host_check"]
+    }
+  ],
+  "verdict_rules": {
+    "CONFIRMED_VULNERABLE": "sink IN prohibited_sinks AND source IN untrusted_sources AND defense == NONE",
+    "FALSIFIED_SAFE": "sink IN safe_apis OR (sink IN prohibited_sinks AND defense == verified_sanitizer)",
+    "NOT_ENOUGH_EVIDENCE": "sanitizer_impl == HIDDEN OR validator_config == HIDDEN"
+  }
+}
